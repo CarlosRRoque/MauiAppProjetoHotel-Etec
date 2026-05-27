@@ -1,22 +1,15 @@
-﻿namespace MauiAppHotel
+﻿namespace MauiAppProjetoHotel;
+
+public partial class App : Application
 {
-    public partial class App : Application
+    public App()
     {
-        public App()
-        {
-            InitializeComponent();
+        InitializeComponent();
+    }
 
-            MainPage = new NavigationPage(new Views.ContratacaoHospedagem());
-        }
-
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            var window = base.CreateWindow(activationState);
-
-            window.Width = 400;
-            window.Height = 600;
-
-            return window;
-        }
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        // Alterado para abrir direto a sua tela do Hotel usando o NavigationPage
+        return new Window(new NavigationPage(new Views.ContratacaoHospedagem()));
     }
 }
